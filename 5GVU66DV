@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tic-Tac-Toe</title>
+  <meta name="description" content="Play Tic-Tac-Toe against a friend or an unbeatable AI."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Aurora background layers -->
+  <div class="aurora aurora-1"></div>
+  <div class="aurora aurora-2"></div>
+  <div class="aurora aurora-3"></div>
+  <div class="aurora aurora-4"></div>
+  <div class="aurora aurora-5"></div>
+
+  <div class="container">
+
+    <!-- Title -->
+    <div class="header">
+      <h1 class="title">Tic<span class="dash">‑</span>Tac<span class="dash">‑</span>Toe</h1>
+      <p class="subtitle" id="mode-label">Player vs Player</p>
+    </div>
+
+    <!-- Mode toggle -->
+    <div class="mode-toggle">
+      <button id="btn-pvp" class="mode-btn active" onclick="setMode('pvp')">👥 PvP</button>
+      <button id="btn-ai"  class="mode-btn"        onclick="setMode('ai')">🤖 vs AI</button>
+    </div>
+
+    <!-- Scoreboard -->
+    <div class="scoreboard">
+      <div class="score-card x-card">
+        <span class="score-symbol">✕</span>
+        <span class="score-val" id="score-x">0</span>
+        <span class="score-lbl">WINS</span>
+      </div>
+      <div class="score-card draw-card">
+        <span class="score-symbol">—</span>
+        <span class="score-val" id="score-draw">0</span>
+        <span class="score-lbl">DRAWS</span>
+      </div>
+      <div class="score-card o-card">
+        <span class="score-symbol">○</span>
+        <span class="score-val" id="score-o">0</span>
+        <span class="score-lbl">WINS</span>
+      </div>
+    </div>
+
+    <!-- Result message -->
+    <div id="result" class="result-msg"></div>
+
+    <!-- Game board -->
+    <div class="board" id="board">
+      <div class="cell" id="cell-0" onclick="play(0)"></div>
+      <div class="cell" id="cell-1" onclick="play(1)"></div>
+      <div class="cell" id="cell-2" onclick="play(2)"></div>
+      <div class="cell" id="cell-3" onclick="play(3)"></div>
+      <div class="cell" id="cell-4" onclick="play(4)"></div>
+      <div class="cell" id="cell-5" onclick="play(5)"></div>
+      <div class="cell" id="cell-6" onclick="play(6)"></div>
+      <div class="cell" id="cell-7" onclick="play(7)"></div>
+      <div class="cell" id="cell-8" onclick="play(8)"></div>
+    </div>
+
+    <!-- Turn indicator -->
+    <div class="turn-indicator" id="turn-indicator">
+      Next: <strong id="turn-player" class="x-color">X</strong>
+    </div>
+
+    <!-- Buttons -->
+    <div class="btn-row">
+      <button class="reset-btn" onclick="resetGame()">🔄 New Game</button>
+      <button class="reset-score-btn" onclick="resetScores()">🗑 Reset Scores</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
